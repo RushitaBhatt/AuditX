@@ -1,70 +1,248 @@
-# AuditX
+# 🔍 AuditX — AI-Assisted Website Auditing Platform
 
-AuditX is a website audit platform. Paste a public URL and it measures SEO,
-performance, accessibility and basic security, scores each category with fixed
-rules, and explains the top issues in plain language.
+AuditX is an AI-assisted website auditing platform that evaluates websites across four important dimensions: SEO, performance, accessibility and security.
 
-## How it works
-1. Measure: Lighthouse (via Google PageSpeed Insights), HTML parsing and
-   response-header checks supply the evidence.
-2. Score: transparent weighted rules (SEO 25, Performance 30,
-   Accessibility 25, Security 20). The same evidence always gives the same score.
-3. Explain: Gemini explains verified findings and suggests fixes. It never
-   changes a measurement or a score. If Gemini is unavailable, built-in
-   rule-based advice is shown.
+Users can submit a public website URL, receive audit scores, explore detected issues and get AI-generated explanations with actionable recommendations.
 
-## Features
-- Overall and per-category scores with filterable findings
-- AI summary and prioritised "fix these first" list
-- Audit history with a score-over-time chart
-- Printable report (save as PDF)
-- SSRF protection: private and local addresses are blocked and redirects re-checked
+The platform combines rule-based auditing with Generative AI to make website analysis more understandable and useful.
 
-## Tech stack
-React + Vite, FastAPI (Python), Google PageSpeed Insights (Lighthouse), Gemini API
-## Keys (free tier)
-- Gemini: create at https://aistudio.google.com/apikey
-- PageSpeed: https://developers.google.com/speed/docs/insights/v5/get-started (recommended; without it Lighthouse is often rate limited)
+## ✨ Key Features
 
-## Run on your laptop (needs Python 3.10+ and Node.js 22+)
-Terminal 1:
+### 1. Comprehensive Website Auditing
+- SEO analysis
+- Website performance evaluation
+- Accessibility checks
+- Basic security checks
 
-    cd backend
-    python -m venv .venv
-    .venv\Scripts\activate          (Mac/Linux: source .venv/bin/activate)
-    pip install -r requirements.txt
-    copy .env.example .env          (Mac/Linux: cp .env.example .env)
-    # open .env and paste your keys
-    uvicorn main:app --reload
+### 2. Transparent Scoring System
+- Generates an overall website score.
+- Displays individual category scores.
+- Uses weighted scoring rules.
+- Provides consistent results for the same audit evidence.
 
-Terminal 2:
+### 3. AI-Powered Recommendations
+- Explains detected issues in simple language.
+- Suggests possible improvements.
+- Prioritizes important fixes.
+- Uses Gemini to explain verified audit findings.
 
-    cd frontend
-    npm install
-    npm run dev
+### 4. Audit History
+- Stores previous audit results in the browser.
+- Displays score changes over time.
+- Helps users track website improvements.
 
-Open http://localhost:5173
+### 5. Report Generation
+- Provides a printable audit report.
+- Allows users to save the report as a PDF.
 
-## Deploy
-1. Push this folder to a GitHub repository. Do not commit .env.
-2. Backend on Render (New > Web Service): Root Directory `backend`,
-   Build `pip install -r requirements.txt`,
-   Start `uvicorn main:app --host 0.0.0.0 --port $PORT`.
-   Add GEMINI_API_KEY and PAGESPEED_API_KEY as environment variables.
-3. Frontend on Vercel (New Project): Root Directory `frontend`,
-   environment variable VITE_API_URL = your Render URL (no trailing slash).
-4. In Render set FRONTEND_ORIGIN = your Vercel URL (no trailing slash) and redeploy.
+### 6. Security Protections
+- Blocks private and local network addresses.
+- Rechecks redirects to reduce SSRF risks.
 
-A free backend may sleep when idle, so open it a few minutes before your demo.
+## 🛠️ Tech Stack
 
-## How scoring works
-Pass = 1, warning = 0.5, fail = 0; a category score is the average of its tested checks.
-Performance is the Lighthouse score. Overall weights: SEO 25, Performance 30,
-Accessibility 25, Security 20. Untested categories are left out, never counted as passed.
+| Technology | Purpose |
+|---|---|
+| React | Frontend development |
+| Vite | Frontend build tool |
+| Python | Backend development |
+| FastAPI | API development |
+| Google PageSpeed Insights | Lighthouse performance data |
+| Gemini API | AI explanations and recommendations |
 
-## Current limits (say these in your viva)
-- Audits one page, reading its HTML before JavaScript runs.
-- Accessibility and security checks are basic and are not a full compliance or penetration test.
-- History is stored in the browser; there is no login or database.
-- Address checks block private networks, but do not defend against DNS rebinding.
-- Future scope: MySQL, login, scheduled audits, multi-page crawling, axe-core.
+## 📊 Scoring Methodology
+
+AuditX uses a weighted scoring system.
+
+| Category | Weight |
+|---|---:|
+| SEO | 25% |
+| Performance | 30% |
+| Accessibility | 25% |
+| Security | 20% |
+
+For individual rule-based checks:
+
+- Pass = 1
+- Warning = 0.5
+- Fail = 0
+
+Category scores are calculated from the tested checks. Performance uses the Lighthouse score. The overall score uses the category weights, with untested categories excluded rather than automatically treated as passed.
+
+## ⚙️ Getting Started
+
+### Prerequisites
+
+- Python 3.10+
+- Node.js 22+
+- npm
+- Gemini API key
+- Google PageSpeed Insights API key (recommended)
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/RushitaBhatt/AuditX.git
+```
+
+### 2. Backend Setup
+
+Navigate to the backend:
+
+```bash
+cd AuditX/backend
+```
+
+Create a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate it:
+
+**Windows:**
+
+```bash
+.venv\Scripts\activate
+```
+
+**macOS/Linux:**
+
+```bash
+source .venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Create your environment file:
+
+**Windows:**
+
+```bash
+copy .env.example .env
+```
+
+**macOS/Linux:**
+
+```bash
+cp .env.example .env
+```
+
+Add your API keys to `.env` using the variable names provided in `.env.example`.
+
+Start the backend:
+
+```bash
+uvicorn main:app --reload
+```
+
+### 3. Frontend Setup
+
+Open a second terminal:
+
+```bash
+cd AuditX/frontend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create the frontend environment file:
+
+```bash
+cp .env.example .env
+```
+
+Configure the API URL as required by the frontend configuration.
+
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+### 4. Open the Application
+
+Visit:
+
+```text
+http://localhost:5173
+```
+
+The backend runs locally using FastAPI while the frontend provides the user interface.
+
+## 🔑 API Configuration
+
+AuditX uses:
+
+- **Gemini API:** For explanations and recommendations.
+- **Google PageSpeed Insights API:** For Lighthouse-based performance analysis.
+
+Generate API keys through the official services:
+
+- [Google AI Studio](https://aistudio.google.com/apikey)
+- [Google PageSpeed Insights API](https://developers.google.com/speed/docs/insights/v5/get-started)
+
+Never upload your `.env` file or expose API keys in your public repository.
+
+## 📂 Project Structure
+
+```text
+AuditX/
+│
+├── backend/
+│   ├── main.py
+│   ├── requirements.txt
+│   └── .env.example
+│
+├── frontend/
+│   ├── src/
+│   ├── index.html
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── vite.config.js
+│   └── .env.example
+│
+├── .gitignore
+└── README.md
+```
+
+## ⚠️ Current Limitations
+
+- Audits a single page using its HTML before JavaScript execution.
+- Accessibility and security checks are basic and are not full compliance or penetration tests.
+- Audit history is stored in the browser; user accounts and database-backed storage are not currently included.
+- DNS rebinding is not fully mitigated by the current address checks.
+- Performance analysis may be affected by external API rate limits.
+
+## 🔮 Future Enhancements
+
+- User authentication and personalized dashboards.
+- Database-backed audit history.
+- Multi-page website crawling.
+- More advanced accessibility testing using axe-core.
+- Scheduled website audits.
+- More comprehensive security checks.
+- Improved reporting and comparison features.
+
+## 🤝 Contributing
+
+Contributions and suggestions are welcome.
+
+1. Fork the repository.
+2. Create a new branch.
+3. Implement your changes.
+4. Test the application.
+5. Submit a pull request.
+
+---
+
+**Developed by [Rushita Bhatt](https://github.com/RushitaBhatt)**
