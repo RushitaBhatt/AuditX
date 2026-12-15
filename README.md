@@ -1,5 +1,7 @@
 # 🔍 AuditX — AI-Assisted Website Auditing Platform
 
+[![CI](https://github.com/RushitaBhatt/AuditX/actions/workflows/ci.yml/badge.svg)](https://github.com/RushitaBhatt/AuditX/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 AuditX is an AI-assisted website auditing platform that evaluates websites across four important dimensions: SEO, performance, accessibility and security.
 
 Users can submit a public website URL, receive audit scores, explore detected issues and get AI-generated explanations with actionable recommendations.
@@ -242,6 +244,10 @@ Contributions and suggestions are welcome.
 3. Implement your changes.
 4. Test the application.
 5. Submit a pull request.
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
 
 ---
 
