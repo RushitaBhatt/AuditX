@@ -235,9 +235,19 @@ AuditX/
 - More comprehensive security checks.
 - Improved reporting and comparison features.
 
+## 🧪 Running Tests
+
+The backend has an offline test suite (all network calls are stubbed):
+
+```bash
+cd backend
+pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
 ## 🤝 Contributing
 
-Contributions and suggestions are welcome.
+Contributions and suggestions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and guidelines.
 
 1. Fork the repository.
 2. Create a new branch.
